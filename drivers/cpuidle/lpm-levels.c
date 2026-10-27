@@ -418,7 +418,8 @@ unlock_and_return:
 	return state_id;
 }
 
-static int psci_enter_sleep(struct lpm_cpu *cpu, int idx, bool from_idle)
+static int psci_enter_sleep(struct lpm_cpu *cpu, int idx, bool from_idle,
+			    bool rcu_idle)
 {
 	int affinity_level = 0, state_id = 0, power_state = 0;
 	int ret;
@@ -427,10 +428,10 @@ static int psci_enter_sleep(struct lpm_cpu *cpu, int idx, bool from_idle)
 	 */
 
 	if (!idx) {
-		if (from_idle)
+		if (rcu_idle)
 			rcu_idle_enter();
 		cpu_do_idle();
-		if (from_idle)
+		if (rcu_idle)
 			rcu_idle_exit();
 		return 0;
 	}
@@ -446,10 +447,10 @@ static int psci_enter_sleep(struct lpm_cpu *cpu, int idx, bool from_idle)
 	affinity_level = PSCI_AFFINITY_LEVEL(affinity_level);
 	state_id += power_state + affinity_level + cpu->levels[idx].psci_id;
 
-	if (from_idle)
+	if (rcu_idle)
 		rcu_idle_enter();
 	ret = arm_cpuidle_suspend(state_id);
-	if (from_idle)
+	if (rcu_idle)
 		rcu_idle_exit();
 
 	if (from_idle && cpu->levels[idx].use_bc_timer)
@@ -543,7 +544,7 @@ static int lpm_cpuidle_enter(struct cpuidle_device *dev,
 	if (need_resched())
 		goto exit;
 
-	ret = psci_enter_sleep(cpu, idx, true);
+	ret = psci_enter_sleep(cpu, idx, true, true);
 	success = (ret == 0);
 
 exit:
@@ -577,7 +578,7 @@ static void lpm_cpuidle_s2idle(struct cpuidle_device *dev,
 	cpu_prepare(cpu, idx, true);
 	cluster_prepare(cpu->parent, cpumask, idx, false, 0);
 
-	ret = psci_enter_sleep(cpu, idx, false);
+	ret = psci_enter_sleep(cpu, idx, false, true);
 	success = (ret == 0);
 
 	cluster_unprepare(cpu->parent, cpumask, idx, false, 0, success);
@@ -818,7 +819,7 @@ static int lpm_suspend_enter(suspend_state_t state)
 	cpu_prepare(lpm_cpu, idx, false);
 	cluster_prepare(cluster, cpumask, idx, false, 0);
 
-	ret = psci_enter_sleep(lpm_cpu, idx, false);
+	ret = psci_enter_sleep(lpm_cpu, idx, false, false);
 	success = (ret == 0);
 
 	cluster_unprepare(cluster, cpumask, idx, false, 0, success);
