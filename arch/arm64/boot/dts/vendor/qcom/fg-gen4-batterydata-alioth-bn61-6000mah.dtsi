@@ -1,39 +1,39 @@
 qcom,bn61-6000mah {
 	qcom,profile-revision = <24>;
 	/*
-	 * BN61-class 6000mAh profile derived from the alioth J3S 5000mAh
-	 * FG profile. BN61 specification: 6000mAh typical (5850mAh rated),
-	 * 3.87V nominal, 4.45V charge limit, ~23.2Wh.
+	 * BN61 6000mAh (5850mAh rated) profile derived from the alioth J3S
+	 * FG Gen4 profile (factory BN61 profiles target qpnp-qg/PM6150 and
+	 * are incompatible with PM8150B qpnp-fg-gen4).
+	 * Actual cell spec (LONG LIFE BN61): 5850mAh rated / 6000mAh typ,
+	 * 3.87V nominal, 4.40V charging voltage limit.
 	 *
-	 * Keep the conservative J3S voltage/current limits (4.45V max,
-	 * 4.41V CC-CV, 4.43V FFC CC-CV, 6A fast charge) and only scale the
-	 * nominal capacity. This is not a factory-characterized BN61 FG
-	 * profile, so SoC accuracy is approximate.
+	 * Limits tuned for 4.40V max charge voltage, 4.0A fast charge cap,
+	 * 4.38V CC-CV, 4.39V FFC CC-CV, and 5850mAh nominal capacity.
 	 */
-	qcom,max-voltage-uv = <4450000>;
-	qcom,fastchg-current-ma = <6000>;
+	qcom,max-voltage-uv = <4400000>;
+	qcom,fastchg-current-ma = <4000>;
 	qcom,jeita-fcc-ranges = <(-100)  0   0
 				1  50  980000
-				51  100  2450000
-				101 150  3840000
-				151 440  6000000
-				441 480  2450000>;
-	qcom,jeita-fv-ranges = <(-100)  0   4450000
-				1   50  4450000
-				51  100  4450000
-				101 150  4450000
-				151 440  4450000
-				441 480  4400000>;
+				51  100  2000000
+				101 150  3000000
+				151 440  4000000
+				441 480  2000000>;
+	qcom,jeita-fv-ranges = <(-100)  0   4400000
+				1   50  4400000
+				51  100  4400000
+				101 150  4400000
+				151 440  4400000
+				441 480  4300000>;
 	qcom,jeita-too-hot = <480>;
 	qcom,jeita-too-cold = <0>;
 	qcom,jeita-warm-th= <440>;
 	qcom,jeita-cool-th= <150>;
 	qcom,use-bq-pump;
 	mi,six-pin-battery;
-	qcom,ffc-term-current-ma = <(-755)>;
-	qcom,fg-cc-cv-threshold-mv = <4410>;
-	qcom,fg-ffc-cc-cv-threshold-mv = <4430>;
-	qcom,nom-batt-capacity-mah = <6000>;
+	qcom,ffc-term-current-ma = <(-300)>;
+	qcom,fg-cc-cv-threshold-mv = <4380>;
+	qcom,fg-ffc-cc-cv-threshold-mv = <4390>;
+	qcom,nom-batt-capacity-mah = <5850>;
 	qcom,batt-id-kohm = <100>;
 	qcom,battery-beta = <4250>;
 	qcom,therm-room-temp = <100000>;
@@ -149,6 +149,6 @@ qcom,bn61-6000mah {
 		 DD 04 06 02
 		 84 00 D2 00
 		 C0 00 FA 00
-		 70 17 00 00
+		 DA 16 00 00
 	];
 };
