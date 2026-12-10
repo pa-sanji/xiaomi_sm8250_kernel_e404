@@ -7,17 +7,17 @@ qcom,bn61-6000mah {
 	 * Actual cell spec (LONG LIFE BN61): 5850mAh rated / 6000mAh typ,
 	 * 3.87V nominal, 4.40V charging voltage limit.
 	 *
-	 * Limits tuned for 4.40V max charge voltage, 4.0A fast charge cap,
+	 * Limits tuned for 4.40V max charge voltage, 5.0A fast charge cap,
 	 * 4.38V CC-CV, 4.39V FFC CC-CV, and 5850mAh nominal capacity.
 	 */
 	qcom,max-voltage-uv = <4400000>;
-	qcom,fastchg-current-ma = <4000>;
+	qcom,fastchg-current-ma = <5000>;
 	qcom,jeita-fcc-ranges = <(-100)  0   0
 				1  50  980000
-				51  100  2000000
-				101 150  3000000
-				151 440  4000000
-				441 480  2000000>;
+				51  100  2200000
+				101 150  3500000
+				151 440  5000000
+				441 480  2200000>;
 	qcom,jeita-fv-ranges = <(-100)  0   4400000
 				1   50  4400000
 				51  100  4400000
