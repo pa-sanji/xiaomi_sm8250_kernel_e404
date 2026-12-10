@@ -5521,6 +5521,9 @@ static ssize_t sysfs_hbm_write(struct device *dev,
 		 * arbitrary value; setting it to the right value needs to be done
 		 * separately */
 		dsi_panel_set_backlight(display->panel,bl_lvl_before_hbm);
+	} else if (hbm_mode > 0) {
+		dsi_panel_set_backlight(display->panel,
+			display->panel->bl_config.bl_max_level);
 	}
 
 	ret = dsi_display_clk_ctrl(display->dsi_clk_handle,

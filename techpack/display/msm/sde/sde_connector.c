@@ -109,6 +109,11 @@ static int sde_backlight_device_update_status(struct backlight_device *bd)
 			(bd->props.state & BL_CORE_SUSPENDED))
 		brightness = 0;
 
+	if (display && display->panel && display->panel->hbm_mode && brightness > 0) {
+		brightness = display->panel->bl_config.brightness_max_level;
+		bd->props.brightness = brightness;
+	}
+
 	if (brightness > display->panel->bl_config.brightness_max_level)
 		brightness = display->panel->bl_config.brightness_max_level;
 
