@@ -5524,7 +5524,7 @@ static int user_check_sched_setscheduler(struct task_struct *p,
 
 	/* Can't change util-clamps */
 	if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP)
-		return -EPERM;
+		goto req_priv;
 
 	return 0;
 
